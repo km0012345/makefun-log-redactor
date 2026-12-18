@@ -37,8 +37,10 @@ function maskEmails(s) {
     if (start === at) { pos = at + 1; continue; }
     let i = at + 1;
     let dot = -1;
-    while (i < n && DOMAIN[s.charCodeAt(i)]) {
-      if (s.charCodeAt(i) === 46 && i > at + 1 && i + 2 < n &&
+    while (i < n) {
+      const c = s.charCodeAt(i);
+      if (!DOMAIN[c]) break;
+      if (c === 46 && i > at + 1 && i + 2 < n &&
           LETTER[s.charCodeAt(i + 1)] && LETTER[s.charCodeAt(i + 2)]) dot = i;
       i++;
     }
